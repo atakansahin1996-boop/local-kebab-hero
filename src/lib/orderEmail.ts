@@ -32,6 +32,7 @@ export async function sendOrderCopy(order: OrderEmailDetails): Promise<void> {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(buildOrderEmailPayload(order)),
+        keepalive: true,
         signal: controller.signal,
       }).then(async (response) => {
         if (!response.ok) throw new Error("Order email relay failed");

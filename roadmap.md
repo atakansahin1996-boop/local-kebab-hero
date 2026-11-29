@@ -6,4 +6,6 @@
 - [x] Close the restaurant on November 24, 2026 (Madrid) for lack of stock; normal schedule resumes next open day.
 - [x] Close the restaurant on November 25, 2026 (Madrid) for lack of stock; normal schedule resumes Thursday November 26.
 - [x] Send order copies via the owner's chosen FormSubmit relay before WhatsApp, with a three-second maximum wait and no stored submissions; payload, failure, and timeout verified (14 automated tests pass).
-- [ ] Confirm inbox delivery after the owner clicks FormSubmit's “Activate Form” link emailed to atakansahin1996@gmail.com. The real test was accepted but reported activation required; WhatsApp continued correctly.
+- [ ] Confirm delivery of real customer copies in the owner's inbox; owner reports their own copies arrive, but inbox and customer browser failures are not accessible here.
+- [x] Audit all WhatsApp paths, domain versions and service workers; add keepalive and verify the three-second email wait (14 automated tests and eight browser flows pass; public CORS allows all three origins; no workers or cache storage found in fresh browsers).
+- [ ] Deploy keepalive to the public sites: Lovable publication pending; almascomilonas.es/www are served by Netlify outside this project's connected domains, so that deployment needs the owner's hosting workflow.

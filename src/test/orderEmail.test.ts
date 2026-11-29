@@ -26,6 +26,7 @@ describe("order email copy", () => {
       expect.objectContaining({
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
+        keepalive: true,
       }),
     );
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
