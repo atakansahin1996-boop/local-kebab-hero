@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getTemporaryClosure, isProductTemporarilyHidden } from "@/lib/temporaryRestrictions";
+import { getTemporaryClosure, getTemporaryOrderNotice, isProductTemporarilyHidden } from "@/lib/temporaryRestrictions";
 
 export const useTemporaryRestrictions = () => {
   const [now, setNow] = useState(() => new Date());
@@ -9,6 +9,7 @@ export const useTemporaryRestrictions = () => {
   }, []);
   return {
     closure: getTemporaryClosure(now),
+    orderNotice: getTemporaryOrderNotice(now),
     isHidden: (productName: string) => isProductTemporarilyHidden(productName, now),
   };
 };

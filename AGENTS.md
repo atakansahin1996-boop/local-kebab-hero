@@ -1,2 +1,2 @@
-- Keep dated closures and product hiding rules in the shared temporary restrictions module, using Europe/Madrid; both menu views and ordering guards must apply the same rules to avoid inconsistent availability.
+- Keep dated closures, product hiding rules and temporary order notices in the shared temporary restrictions module, using Europe/Madrid and its refreshing hook; both menu views and ordering guards must apply the same availability rules to avoid inconsistencies.
 - Keep the best-effort order email relay in a frontend helper with a bounded wait; reserve a blank tab during the send click so asynchronous email delivery cannot cause WhatsApp popup blocking.

@@ -9,3 +9,4 @@
 - [ ] Confirm delivery of real customer copies in the owner's inbox; owner reports their own copies arrive, but inbox and customer browser failures are not accessible here.
 - [x] Audit all WhatsApp paths, domain versions and service workers; add keepalive and verify the three-second email wait (14 automated tests and eight browser flows pass; public CORS allows all three origins; no workers or cache storage found in fresh browsers).
 - [ ] Deploy keepalive to the public sites: Lovable publication pending; almascomilonas.es/www are served by Netlify outside this project's connected domains, so that deployment needs the owner's hosting workflow.
+- [x] Show the fog delay notice throughout ordering only on December 5, 2026 (Europe/Madrid), removing it automatically at midnight.

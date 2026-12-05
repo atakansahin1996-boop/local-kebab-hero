@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { getTemporaryClosure, isProductTemporarilyHidden } from "@/lib/temporaryRestrictions";
+import { getTemporaryClosure, getTemporaryOrderNotice, isProductTemporarilyHidden } from "@/lib/temporaryRestrictions";
+
+describe("Temporary fog notice (Europe/Madrid)", () => {
+  it("is active only on December 5, 2026, ending at Madrid midnight", () => {
+    expect(getTemporaryOrderNotice(new Date("2026-12-04T22:59:59Z"))).toBeNull();
+    expect(getTemporaryOrderNotice(new Date("2026-12-04T23:00:00Z"))).not.toBeNull();
+    expect(getTemporaryOrderNotice(new Date("2026-12-05T18:12:00Z"))).not.toBeNull();
+    expect(getTemporaryOrderNotice(new Date("2026-12-05T22:59:59Z"))).not.toBeNull();
+    expect(getTemporaryOrderNotice(new Date("2026-12-05T23:00:00Z"))).toBeNull();
+  });
+});
 
 describe("November temporary restrictions (Europe/Madrid)", () => {
   it("hides every wing product on November 10 and 11, restoring them on November 12", () => {

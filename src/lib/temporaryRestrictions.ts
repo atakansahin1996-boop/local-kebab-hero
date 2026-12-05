@@ -1,6 +1,11 @@
 export const getMadridDateString = (date = new Date()) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(date);
 
+export const getTemporaryOrderNotice = (date = new Date()): string | null =>
+  getMadridDateString(date) === "2026-12-05"
+    ? "Puede haber demoras debido a la niebla que hay, disculpen las molestias y gracias por la comprensión."
+    : null;
+
 export const isProductTemporarilyHidden = (productName: string, date = new Date()) => {
   const day = getMadridDateString(date);
   const hidden = (day >= "2026-11-10" && day < "2026-11-12") || day === "2026-11-18";

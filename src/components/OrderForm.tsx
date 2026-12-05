@@ -220,7 +220,7 @@ const saveCartToStorage = (cart: CartItem[]) => {
 
 const OrderForm = () => {
   const { data: availability } = useProductAvailability();
-  const { closure, isHidden } = useTemporaryRestrictions();
+  const { closure, orderNotice, isHidden } = useTemporaryRestrictions();
   const visibleMenu = MENU.filter((item) => !isHidden(item.name));
   const CATEGORIES = [...new Set(visibleMenu.map((item) => item.category))];
   const [activeCat, setActiveCat] = useState(0);
@@ -808,6 +808,13 @@ const OrderForm = () => {
             </p>
           )}
         </div>
+
+        {orderNotice && (
+          <div role="status" aria-live="polite" className="mb-6 flex items-start gap-3 rounded-lg border border-primary/50 bg-primary/10 px-4 py-3">
+            <AlertTriangle size={20} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+            <p className="text-sm leading-relaxed text-foreground">{orderNotice}</p>
+          </div>
+        )}
 
         {/* Tabs: Carta / Carrito */}
         <div className="flex gap-2 mb-6">
