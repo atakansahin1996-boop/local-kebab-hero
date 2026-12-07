@@ -17,22 +17,30 @@ afterEach(() => {
 });
 
 describe("order email copy", () => {
-  it("posts all order details and the unchanged WhatsApp message to the requested relay", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ success: "true" })));
+  it("posts all order details and the unchanged WhatsApp message to Web3Forms", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ success: true })));
     vi.stubGlobal("fetch", fetchMock);
     await sendOrderCopy(order);
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://formsubmit.co/ajax/atakansahin1996@gmail.com",
+      "https://api.web3forms.com/submit",
       expect.objectContaining({
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         keepalive: true,
       }),
     );
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
-      _subject: "NUEVO PEDIDO — Almas Comilonas", _template: "box", _captcha: "false",
-      Nombre: order.name, Teléfono: order.phone, Dirección: "Recogida en local",
-      Pedido: order.message, Total: "10.90€", Pago: order.payment, Notas: order.notes,
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      access_key: "38033ad5-c583-4488-bc80-7f4053dd467f",
+      subject: "NUEVO PEDIDO — Almas Comilonas",
+      from_name: "Almas Comilonas Web",
+      Nombre: order.name,
+      Teléfono: order.phone,
+      Dirección: "Recogida en local",
+      Pedido: order.message,
+      Total: "10.90€",
+      Pago: order.payment,
+      Notas: order.notes,
+      Hora: expect.any(String),
     });
   });
 

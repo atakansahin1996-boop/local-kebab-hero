@@ -11,3 +11,4 @@
 - [ ] Deploy keepalive to the public sites: Lovable publication pending; almascomilonas.es/www are served by Netlify outside this project's connected domains, so that deployment needs the owner's hosting workflow.
 - [x] Show the fog delay notice throughout ordering only on December 5, 2026 (Europe/Madrid), removing it automatically at midnight.
 - [x] Save every submitted order in the private Lovable Cloud `orders` table in parallel with FormSubmit, within the same three-second WhatsApp wait; anonymous visitors can insert but cannot read, change or delete orders.
+- [x] Replace the unavailable FormSubmit relay with Web3Forms, preserving the exact order fields, silent failures, keepalive and three-second maximum wait; the private database insert remains unchanged.

@@ -9,9 +9,9 @@ export interface OrderEmailDetails {
 }
 
 export const buildOrderEmailPayload = (order: OrderEmailDetails, now = new Date()) => ({
-  _subject: "NUEVO PEDIDO — Almas Comilonas",
-  _template: "box",
-  _captcha: "false",
+  access_key: "38033ad5-c583-4488-bc80-7f4053dd467f",
+  subject: "NUEVO PEDIDO — Almas Comilonas",
+  from_name: "Almas Comilonas Web",
   Nombre: order.name,
   Teléfono: order.phone,
   Dirección: order.address,
@@ -28,7 +28,7 @@ export async function sendOrderCopy(order: OrderEmailDetails): Promise<void> {
   let timeout: ReturnType<typeof setTimeout> | undefined;
   try {
     await Promise.race([
-      fetch("https://formsubmit.co/ajax/atakansahin1996@gmail.com", {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(buildOrderEmailPayload(order)),
@@ -37,7 +37,7 @@ export async function sendOrderCopy(order: OrderEmailDetails): Promise<void> {
       }).then(async (response) => {
         if (!response.ok) throw new Error("Order email relay failed");
         const result = await response.json();
-        if (result.success !== true && result.success !== "true") {
+        if (result.success !== true) {
           throw new Error("Order email relay did not accept the request");
         }
       }),
