@@ -14,6 +14,49 @@ export type Database = {
   }
   public: {
     Tables: {
+      orders: {
+        Row: {
+          address: string
+          created_at: string
+          delivery_type: string | null
+          id: string
+          items: string
+          name: string
+          notes: string
+          payment: string
+          phone: string
+          source: string
+          total: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          created_at?: string
+          delivery_type?: string | null
+          id?: string
+          items: string
+          name: string
+          notes: string
+          payment: string
+          phone: string
+          source?: string
+          total: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          delivery_type?: string | null
+          id?: string
+          items?: string
+          name?: string
+          notes?: string
+          payment?: string
+          phone?: string
+          source?: string
+          total?: string
+        }
+        Relationships: []
+      }
       product_availability: {
         Row: {
           available: boolean
@@ -21,6 +64,7 @@ export type Database = {
           product_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           id?: string

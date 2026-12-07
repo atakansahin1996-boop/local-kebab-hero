@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796655881754,
+      "tag": "0000_create_private_order_backups",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796656007990,
+      "tag": "0001_restrict_order_backup_privileges",
+      "breakpoints": true
+    }
+  ]
+}

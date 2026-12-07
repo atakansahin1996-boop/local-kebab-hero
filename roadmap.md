@@ -10,3 +10,4 @@
 - [x] Audit all WhatsApp paths, domain versions and service workers; add keepalive and verify the three-second email wait (14 automated tests and eight browser flows pass; public CORS allows all three origins; no workers or cache storage found in fresh browsers).
 - [ ] Deploy keepalive to the public sites: Lovable publication pending; almascomilonas.es/www are served by Netlify outside this project's connected domains, so that deployment needs the owner's hosting workflow.
 - [x] Show the fog delay notice throughout ordering only on December 5, 2026 (Europe/Madrid), removing it automatically at midnight.
+- [x] Save every submitted order in the private Lovable Cloud `orders` table in parallel with FormSubmit, within the same three-second WhatsApp wait; anonymous visitors can insert but cannot read, change or delete orders.

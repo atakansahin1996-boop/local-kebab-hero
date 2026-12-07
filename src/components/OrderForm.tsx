@@ -4,7 +4,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useProductAvailability, isProductAvailable } from "@/hooks/useProductAvailability";
 import { useTemporaryRestrictions } from "@/hooks/useTemporaryRestrictions";
 import { getTemporaryClosure, isProductTemporarilyHidden } from "@/lib/temporaryRestrictions";
-import { sendOrderCopy } from "@/lib/orderEmail";
+import { sendOrderCopies } from "@/lib/orderBackup";
 
 type MenuItem = { name: string; price: number; category: string };
 
@@ -477,7 +477,7 @@ const OrderForm = () => {
     if (payment === "efectivo" && (!billAmount || (billAmount > 0 && billAmount < total))) return;
     const message = buildWhatsAppMessage();
     const msg = encodeURIComponent(message);
-    const emailCopy = sendOrderCopy({
+    const order = {
       name,
       phone,
       address: method === "domicilio" ? address : "Recogida en local",
@@ -487,11 +487,12 @@ const OrderForm = () => {
         ? "Tarjeta en domicilio (datáfono)"
         : `Efectivo${billAmount && billAmount > 0 ? ` (billete de ${billAmount}€)` : ""}`,
       notes,
-    });
-    // Reserve a tab during the click; navigate to WhatsApp only after the email attempt.
+    };
+    const orderCopies = sendOrderCopies(order, method === "domicilio" ? "domicilio" : "recogida");
+    // Reserve a tab during the click; navigate to WhatsApp only after the bounded copy attempts.
     const whatsappTab = window.open("about:blank", "_blank");
     if (whatsappTab) whatsappTab.opener = null;
-    await emailCopy;
+    await orderCopies;
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
     if (whatsappTab && !whatsappTab.closed) whatsappTab.location.href = whatsappUrl;
     else window.location.assign(whatsappUrl);
