@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Minus, Plus, ShoppingCart, Trash2, MapPin, User, Phone, ChevronDown, ChevronUp, Save, AlertTriangle, CheckCircle, Loader2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useProductAvailability, isProductAvailable } from "@/hooks/useProductAvailability";
 import { useTemporaryRestrictions } from "@/hooks/useTemporaryRestrictions";
 import { getTemporaryClosure, isProductTemporarilyHidden } from "@/lib/temporaryRestrictions";
@@ -238,6 +244,7 @@ const OrderForm = () => {
   const [addressStatus, setAddressStatus] = useState<AddressStatus>("idle");
   const [addressDistance, setAddressDistance] = useState<number | null>(null);
   const [scheduleStatus, setScheduleStatus] = useState<OrderScheduleStatus>(() => getOrderScheduleStatus());
+  const [pendingWhatsAppUrl, setPendingWhatsAppUrl] = useState<string | null>(null);
   const isClosed = closure.closed;
 
   // Refresh schedule status every 30 seconds
@@ -496,7 +503,17 @@ const OrderForm = () => {
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
     if (whatsappTab && !whatsappTab.closed) whatsappTab.location.href = whatsappUrl;
     else window.location.assign(whatsappUrl);
-    // Clear cart after sending
+    setPendingWhatsAppUrl(whatsappUrl);
+  };
+
+  const reopenWhatsApp = () => {
+    if (!pendingWhatsAppUrl) return;
+    const whatsappTab = window.open(pendingWhatsAppUrl, "_blank");
+    if (whatsappTab) whatsappTab.opener = null;
+  };
+
+  const confirmWhatsAppSent = () => {
+    setPendingWhatsAppUrl(null);
     setCart([]);
     localStorage.removeItem(CART_STORAGE_KEY);
   };
@@ -1175,6 +1192,11 @@ const OrderForm = () => {
               />
             </div>
 
+            <p role="note" className="mb-3 flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/10 px-3 py-2.5 text-sm leading-relaxed text-foreground">
+              <AlertTriangle size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+              <span>Se abrirá WhatsApp con tu pedido ya escrito. Tienes que pulsar ENVIAR en WhatsApp para que nos llegue.</span>
+            </p>
+
             {/* Action buttons */}
             <div className="flex gap-3">
               <button
@@ -1200,6 +1222,44 @@ const OrderForm = () => {
           </>
         )}
       </div>
+
+      <AlertDialog open={pendingWhatsAppUrl !== null}>
+        <AlertDialogContent
+          className="w-[calc(100%-2rem)] max-w-md gap-5 rounded-xl border-primary/60 bg-card p-5 text-center shadow-[var(--shadow-gold)] sm:p-6"
+          onEscapeKeyDown={(event) => event.preventDefault()}
+        >
+          <div className="space-y-3">
+            <AlertDialogTitle className="font-display text-xl sm:text-2xl leading-tight text-foreground normal-case">
+              ⚠️ Último paso: pulsa ENVIAR en WhatsApp
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-sm sm:text-base leading-relaxed text-foreground">
+              Tu pedido todavía NO está hecho. Hemos abierto WhatsApp con tu pedido escrito: pulsa el botón de enviar para que nos llegue. Si no envías el mensaje, no podremos prepararlo.
+            </AlertDialogDescription>
+          </div>
+          <div className="grid gap-3">
+            <button
+              type="button"
+              onClick={reopenWhatsApp}
+              className="w-full rounded-lg bg-primary px-5 py-4 text-base font-bold text-primary-foreground shadow-[var(--shadow-gold)] transition hover:brightness-110"
+            >
+              Abrir WhatsApp otra vez
+            </button>
+            <button
+              type="button"
+              onClick={confirmWhatsAppSent}
+              className="w-full rounded-lg border border-border bg-secondary px-5 py-3 text-base font-semibold text-secondary-foreground transition hover:bg-muted"
+            >
+              Ya lo he enviado ✅
+            </button>
+          </div>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            ¿Problemas? Llámanos o escríbenos al{" "}
+            <a href="tel:+34697878655" className="font-semibold text-primary underline underline-offset-2">
+              697 878 655
+            </a>
+          </p>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   );
 };
