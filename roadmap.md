@@ -14,3 +14,5 @@
 - [x] Replace the unavailable FormSubmit relay with Web3Forms, preserving the exact order fields, silent failures, keepalive and three-second maximum wait; the private database insert remains unchanged.
 - [x] Warn customers that they must press Send in WhatsApp; keep the cart until they confirm, and reopen the exact same WhatsApp link without duplicating the email or database copies.
 - [x] Add Netlify SPA routing, the four-URL sitemap, corrected static Restaurant structured data, self-referencing canonicals, and footer contact/shop hours without changing online ordering.
+- [x] Add the Google Search Console verification file at /google1fd93fee87445123.html.
+- [x] Give each zone page its own title, description, og/twitter tags and og:url, keeping the home page's own title and description.

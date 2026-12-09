@@ -8,6 +8,7 @@ import GallerySection from "@/components/GallerySection";
 const Index = () => (
   <main className="pt-16">
     <Helmet>
+      <title>Kebab a domicilio en Moratalaz, Valdebernardo y Vicálvaro</title>
       <link rel="canonical" href="https://almascomilonas.es/" />
     </Helmet>
     {/* Hero */}

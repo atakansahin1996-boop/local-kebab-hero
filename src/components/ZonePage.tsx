@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import heroImg from "@/assets/hero-kebab.jpg";
 import MenuSection from "@/components/MenuSection";
@@ -9,16 +10,79 @@ const zoneCanonicals: Record<string, string> = {
   Vicálvaro: "https://almascomilonas.es/kebab-vicalvaro",
 };
 
+const zoneMeta: Record<string, { title: string; description: string }> = {
+  Moratalaz: {
+    title: "Kebab a domicilio en Moratalaz | Almas Comilonas",
+    description:
+      "Kebab, durum y pizzas turcas a domicilio en Moratalaz. Nuestro local está en Calle Doctor García Tapia 159. Pide online, por teléfono o por WhatsApp.",
+  },
+  Valdebernardo: {
+    title: "Kebab a domicilio en Valdebernardo | Almas Comilonas",
+    description:
+      "Kebab, durum y pizzas turcas a domicilio en Valdebernardo con reparto propio desde nuestro local de Moratalaz. Pide online, por teléfono o por WhatsApp.",
+  },
+  Vicálvaro: {
+    title: "Kebab a domicilio en Vicálvaro | Almas Comilonas",
+    description:
+      "Kebab, durum y pizzas turcas a domicilio en Vicálvaro con reparto propio desde nuestro local de Moratalaz. Pide online, por teléfono o por WhatsApp.",
+  },
+};
+
 interface ZonePageProps {
   zone: string;
   description: string;
 }
 
-const ZonePage = ({ zone, description }: ZonePageProps) => (
-  <main className="pt-16">
-    <Helmet>
-      <link rel="canonical" href={zoneCanonicals[zone]} />
-    </Helmet>
+// Sitewide tags shipped in index.html. Helmet only manages the tags it creates
+// itself, so these would stay next to the per-zone ones and crawlers could keep
+// the sitewide value instead of the page's own.
+const SITEWIDE_META_SELECTORS = [
+  "meta[name='description']",
+  "meta[property='og:title']",
+  "meta[property='og:description']",
+  "meta[name='twitter:title']",
+  "meta[name='twitter:description']",
+];
+
+const useSitewideMetaForZone = () => {
+  useEffect(() => {
+    const head = document.head;
+    const taken: { node: Element; next: Node | null }[] = [];
+
+    SITEWIDE_META_SELECTORS.forEach((selector) => {
+      head.querySelectorAll(`${selector}:not([data-rh])`).forEach((node) => {
+        taken.push({ node, next: node.nextSibling });
+        node.parentNode?.removeChild(node);
+      });
+    });
+
+    return () => {
+      taken.forEach(({ node, next }) => {
+        if (node.parentNode) return;
+        if (next && next.parentNode === head) head.insertBefore(node, next);
+        else head.appendChild(node);
+      });
+    };
+  }, []);
+};
+
+const ZonePage = ({ zone, description }: ZonePageProps) => {
+  const canonical = zoneCanonicals[zone];
+  const meta = zoneMeta[zone];
+  useSitewideMetaForZone();
+
+  return (
+    <main className="pt-16">
+      <Helmet>
+        {meta && <title>{meta.title}</title>}
+        {meta && <meta name="description" content={meta.description} />}
+        {meta && <meta property="og:title" content={meta.title} />}
+        {meta && <meta property="og:description" content={meta.description} />}
+        {meta && <meta name="twitter:title" content={meta.title} />}
+        {meta && <meta name="twitter:description" content={meta.description} />}
+        {canonical && <meta property="og:url" content={canonical} />}
+        {canonical && <link rel="canonical" href={canonical} />}
+      </Helmet>
     {/* Hero */}
     <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
       <img
@@ -52,8 +116,9 @@ const ZonePage = ({ zone, description }: ZonePageProps) => (
     <MenuSection />
 
     {/* Formulario de pedido */}
-    <OrderForm />
-  </main>
-);
+      <OrderForm />
+    </main>
+  );
+};
 
 export default ZonePage;
