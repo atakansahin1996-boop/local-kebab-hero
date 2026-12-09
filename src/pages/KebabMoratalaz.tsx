@@ -3,7 +3,10 @@ import ZonePage from "@/components/ZonePage";
 const KebabMoratalaz = () => (
   <ZonePage
     zone="Moratalaz"
-    description="Si buscas kebab en Moratalaz con entrega rápida, puedes pedir directamente desde nuestra web de forma sencilla y rápida. Preparamos durums, platos kebab, pizzas turcas y menús completos con ingredientes frescos y servicio rápido tanto para recoger en local como para domicilio. Nuestro reparto en Moratalaz funciona todos los días en horario de apertura. Haz tu pedido online en pocos pasos y recíbelo cómodamente en casa."
+    description="Estamos en Moratalaz, en la Calle Doctor García Tapia 159, y llevamos 13 años preparando kebab para el barrio. Pide online, por teléfono o por WhatsApp y te lo llevamos a casa con nuestro propio reparto."
+    highlightTitle="13 años en Moratalaz"
+    highlightText="Llevamos 13 años en el mismo local de Moratalaz, preparando cada durum, kebab y plato al momento. El reparto lo hacemos nosotros, sin intermediarios."
+    deliveryTime="45–60 minutos"
   />
 );
 

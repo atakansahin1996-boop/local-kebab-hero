@@ -16,3 +16,4 @@
 - [x] Add Netlify SPA routing, the four-URL sitemap, corrected static Restaurant structured data, self-referencing canonicals, and footer contact/shop hours without changing online ordering.
 - [x] Add the Google Search Console verification file at /google1fd93fee87445123.html.
 - [x] Give each zone page its own title, description, og/twitter tags and og:url, keeping the home page's own title and description.
+- [x] Give each zone page its own hero paragraph, a highlighted section and an approximate delivery time, keeping design, menu, prices, order flow and SEO tags unchanged.

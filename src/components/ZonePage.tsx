@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+import { Clock } from "lucide-react";
 import heroImg from "@/assets/hero-kebab.jpg";
 import MenuSection from "@/components/MenuSection";
 import OrderForm from "@/components/OrderForm";
@@ -31,6 +32,9 @@ const zoneMeta: Record<string, { title: string; description: string }> = {
 interface ZonePageProps {
   zone: string;
   description: string;
+  highlightTitle?: string;
+  highlightText?: string;
+  deliveryTime?: string;
 }
 
 // Sitewide tags shipped in index.html. Helmet only manages the tags it creates
@@ -66,7 +70,13 @@ const useSitewideMetaForZone = () => {
   }, []);
 };
 
-const ZonePage = ({ zone, description }: ZonePageProps) => {
+const ZonePage = ({
+  zone,
+  description,
+  highlightTitle,
+  highlightText,
+  deliveryTime,
+}: ZonePageProps) => {
   const canonical = zoneCanonicals[zone];
   const meta = zoneMeta[zone];
   useSitewideMetaForZone();
@@ -111,6 +121,26 @@ const ZonePage = ({ zone, description }: ZonePageProps) => {
         </a>
       </div>
     </section>
+
+    {/* Destacado de la zona */}
+    {highlightTitle && highlightText && deliveryTime && (
+      <section className="py-14 bg-secondary">
+        <div className="container max-w-2xl text-center">
+          <h2 className="font-display text-3xl md:text-4xl text-foreground mb-4">
+            {highlightTitle}
+          </h2>
+          <p className="text-foreground/80 text-base md:text-lg leading-relaxed mb-8">
+            {highlightText}
+          </p>
+          <div className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-primary-foreground shadow-[var(--shadow-gold)]">
+            <Clock size={18} className="shrink-0" aria-hidden="true" />
+            <p className="text-sm md:text-base font-bold leading-snug">
+              Tiempo de entrega aproximado en {zone}: {deliveryTime}
+            </p>
+          </div>
+        </div>
+      </section>
+    )}
 
     {/* Carta */}
     <MenuSection />

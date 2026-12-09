@@ -3,7 +3,10 @@ import ZonePage from "@/components/ZonePage";
 const KebabVicalvaro = () => (
   <ZonePage
     zone="Vicálvaro"
-    description="Si estás en Vicálvaro puedes pedir kebab a domicilio fácilmente desde nuestra web con entrega rápida y servicio directo desde nuestro local. Preparamos durums, platos kebab, pizzas turcas y menús completos listos para enviar en pocos minutos. Haz tu pedido online en pocos clics y disfruta de tu comida en casa."
+    description="Un kebab familiar que cuida la limpieza y cada pedido. Te llevamos a Vicálvaro durums, kebabs, platos, pizzas turcas y menús con nuestro propio reparto. Pide online, por teléfono o por WhatsApp."
+    highlightTitle="Un kebab familiar"
+    highlightText="Almas Comilonas es un negocio familiar: en la cocina estamos nosotros, y cuidamos al máximo la limpieza del local y de cada pedido que sale hacia Vicálvaro."
+    deliveryTime="40–60 minutos"
   />
 );
 
