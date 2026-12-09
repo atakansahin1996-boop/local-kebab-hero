@@ -13,3 +13,4 @@
 - [x] Save every submitted order in the private Lovable Cloud `orders` table in parallel with FormSubmit, within the same three-second WhatsApp wait; anonymous visitors can insert but cannot read, change or delete orders.
 - [x] Replace the unavailable FormSubmit relay with Web3Forms, preserving the exact order fields, silent failures, keepalive and three-second maximum wait; the private database insert remains unchanged.
 - [x] Warn customers that they must press Send in WhatsApp; keep the cart until they confirm, and reopen the exact same WhatsApp link without duplicating the email or database copies.
+- [x] Add Netlify SPA routing, the four-URL sitemap, corrected static Restaurant structured data, self-referencing canonicals, and footer contact/shop hours without changing online ordering.

@@ -1,6 +1,13 @@
+import { Helmet } from "react-helmet-async";
 import heroImg from "@/assets/hero-kebab.jpg";
 import MenuSection from "@/components/MenuSection";
 import OrderForm from "@/components/OrderForm";
+
+const zoneCanonicals: Record<string, string> = {
+  Moratalaz: "https://almascomilonas.es/kebab-moratalaz",
+  Valdebernardo: "https://almascomilonas.es/kebab-valdebernardo",
+  Vicálvaro: "https://almascomilonas.es/kebab-vicalvaro",
+};
 
 interface ZonePageProps {
   zone: string;
@@ -9,6 +16,9 @@ interface ZonePageProps {
 
 const ZonePage = ({ zone, description }: ZonePageProps) => (
   <main className="pt-16">
+    <Helmet>
+      <link rel="canonical" href={zoneCanonicals[zone]} />
+    </Helmet>
     {/* Hero */}
     <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
       <img
