@@ -8,7 +8,7 @@ export const getTemporaryOrderNotice = (date = new Date()): string | null =>
 
 export const isProductTemporarilyHidden = (productName: string, date = new Date()) => {
   const day = getMadridDateString(date);
-  const hidden = (day >= "2026-11-10" && day < "2026-11-12") || day === "2026-11-18";
+  const hidden = (day >= "2026-11-10" && day < "2026-11-12") || day === "2026-11-18" || day === "2026-12-10";
   return hidden && productName.toLowerCase().includes("alitas");
 };
 

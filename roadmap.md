@@ -17,3 +17,4 @@
 - [x] Add the Google Search Console verification file at /google1fd93fee87445123.html.
 - [x] Give each zone page its own title, description, og/twitter tags and og:url, keeping the home page's own title and description.
 - [x] Give each zone page its own hero paragraph, a highlighted section and an approximate delivery time, keeping design, menu, prices, order flow and SEO tags unchanged.
+- [x] Hide wings and the wing menu on December 10, 2026 only (Madrid), including saved carts; restore them December 11.

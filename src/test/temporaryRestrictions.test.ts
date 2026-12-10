@@ -11,6 +11,19 @@ describe("Temporary fog notice (Europe/Madrid)", () => {
   });
 });
 
+describe("December wing restrictions (Europe/Madrid)", () => {
+  it("hides wings and the wing menu only on December 10, restoring them on December 11", () => {
+    for (const product of ["Menú Alitas", "4 alitas", "7 alitas", "12 alitas", "5 alitas y patatas", "15 alitas y patatas"]) {
+      expect(isProductTemporarilyHidden(product, new Date("2026-12-09T22:59:59Z"))).toBe(false);
+      expect(isProductTemporarilyHidden(product, new Date("2026-12-09T23:00:00Z"))).toBe(true);
+      expect(isProductTemporarilyHidden(product, new Date("2026-12-10T12:16:00Z"))).toBe(true);
+      expect(isProductTemporarilyHidden(product, new Date("2026-12-10T22:59:59Z"))).toBe(true);
+      expect(isProductTemporarilyHidden(product, new Date("2026-12-10T23:00:00Z"))).toBe(false);
+    }
+    expect(isProductTemporarilyHidden("Menú Kebab", new Date("2026-12-10T12:16:00Z"))).toBe(false);
+  });
+});
+
 describe("November temporary restrictions (Europe/Madrid)", () => {
   it("hides every wing product on November 10 and 11, restoring them on November 12", () => {
     for (const product of ["Menú Alitas", "4 alitas", "7 alitas", "12 alitas", "5 alitas y patatas", "15 alitas y patatas"]) {
