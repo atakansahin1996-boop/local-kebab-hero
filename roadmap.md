@@ -18,3 +18,4 @@
 - [x] Give each zone page its own title, description, og/twitter tags and og:url, keeping the home page's own title and description.
 - [x] Give each zone page its own hero paragraph, a highlighted section and an approximate delivery time, keeping design, menu, prices, order flow and SEO tags unchanged.
 - [x] Hide wings and the wing menu on December 10, 2026 only (Madrid), including saved carts; restore them December 11.
+- [x] Close ordering on December 12, 2026 (Madrid) for lack of stock; restore the normal schedule December 13.
