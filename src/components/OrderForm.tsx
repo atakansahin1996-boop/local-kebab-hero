@@ -146,8 +146,8 @@ const normalizeExtras = (extras: unknown): Record<string, number> => {
 const ORDER_SECTION_ID = "pedido-online";
 
 // Order schedule (Madrid timezone). Closed on Mondays.
-// Open: Tuesday-Sunday, 13:00-16:00 and 19:30-23:00
-const SCHEDULE_TEXT = "Mar–Dom · 13:00–16:00 y 19:30–23:00";
+// Open: Tuesday-Sunday, 13:00-15:45 and 19:30-23:00
+const SCHEDULE_TEXT = "Mar–Dom · 13:00–15:45 y 19:30–23:00";
 
 type OrderScheduleStatus = {
   open: boolean;
@@ -173,7 +173,7 @@ const getMadridParts = (date = new Date()) => {
 };
 
 const LUNCH_START = 13 * 60;
-const LUNCH_END = 16 * 60;
+const LUNCH_END = 15 * 60 + 45;
 const DINNER_START = 19 * 60 + 30;
 const DINNER_END = 23 * 60;
 
