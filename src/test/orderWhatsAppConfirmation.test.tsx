@@ -59,50 +59,37 @@ async function submitTestOrder() {
   fireEvent.change(screen.getByPlaceholderText("Teléfono de contacto"), { target: { value: "600000000" } });
   fireEvent.click(screen.getByRole("button", { name: "Exacto" }));
 
-  expect(screen.getByRole("note")).toHaveTextContent(
-    "Se abrirá WhatsApp con tu pedido ya escrito. Tienes que pulsar ENVIAR en WhatsApp para que nos llegue.",
-  );
   const submitButton = screen.getByRole("button", { name: "Enviar pedido por WhatsApp" });
   expect(submitButton).toBeEnabled();
   fireEvent.click(submitButton);
-  await screen.findByRole("alertdialog");
+  await waitFor(() =>
+    expect(openedTabs[0]?.location.href).toMatch(/^https:\/\/wa\.me\/34697878655\?text=/),
+  );
 }
 
-describe("WhatsApp final-send confirmation", () => {
-  it("warns before submitting and keeps the cart when WhatsApp opens", async () => {
+describe("WhatsApp order submission", () => {
+  it("opens WhatsApp with the written order and clears the cart without any confirmation panel", async () => {
     await submitTestOrder();
 
-    expect(screen.getByText("⚠️ Último paso: pulsa ENVIAR en WhatsApp")).toBeInTheDocument();
-    expect(screen.getByText(/Tu pedido todavía NO está hecho\./)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "697 878 655" })).toHaveAttribute("href", "tel:+34697878655");
-    expect(JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? "[]")).toHaveLength(3);
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(screen.queryByText("⚠️ Último paso: pulsa ENVIAR en WhatsApp")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Abrir WhatsApp otra vez" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ya lo he enviado ✅" })).not.toBeInTheDocument();
     expect(sendOrderCopies).toHaveBeenCalledOnce();
-    expect(openedTabs[0].location.href).toMatch(/^https:\/\/wa\.me\/34697878655\?text=/);
-  });
-
-  it("reopens exactly the same WhatsApp link without sending another email or database row", async () => {
-    await submitTestOrder();
-    const originalUrl = openedTabs[0].location.href;
-
-    fireEvent.click(screen.getByRole("button", { name: "Abrir WhatsApp otra vez" }));
-
-    expect(openSpy).toHaveBeenNthCalledWith(2, originalUrl, "_blank");
-    expect(openedTabs).toHaveLength(2);
-    expect(sendOrderCopies).toHaveBeenCalledOnce();
-    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
-    expect(JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? "[]")).toHaveLength(3);
-  });
-
-  it("closes the panel and clears the cart only after the customer confirms sending", async () => {
-    await submitTestOrder();
-
-    fireEvent.click(screen.getByRole("button", { name: "Ya lo he enviado ✅" }));
-
-    await waitFor(() => expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument());
-    expect(screen.getByRole("button", { name: "🛒 Carrito" })).toBeInTheDocument();
     await waitFor(() => {
       expect(JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? "[]")).toHaveLength(0);
     });
+  });
+
+  it("cannot send the same order twice because the cart is emptied on submit", async () => {
+    await submitTestOrder();
+
+    const submitButton = screen.getByRole("button", { name: "Enviar pedido por WhatsApp" });
+    expect(submitButton).toBeDisabled();
+
+    fireEvent.click(submitButton);
+
+    expect(openedTabs).toHaveLength(1);
     expect(sendOrderCopies).toHaveBeenCalledOnce();
   });
 });

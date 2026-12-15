@@ -19,3 +19,4 @@
 - [x] Give each zone page its own hero paragraph, a highlighted section and an approximate delivery time, keeping design, menu, prices, order flow and SEO tags unchanged.
 - [x] Hide wings and the wing menu on December 10, 2026 only (Madrid), including saved carts; restore them December 11.
 - [x] Close ordering on December 12, 2026 (Madrid) for lack of stock; restore the normal schedule December 13.
+- [x] Remove the final WhatsApp confirmation panel: the order still sends its copies and opens WhatsApp, and the cart is emptied immediately so the same order cannot be sent twice.
