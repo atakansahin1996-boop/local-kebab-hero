@@ -20,4 +20,5 @@
 - [x] Hide wings and the wing menu on December 10, 2026 only (Madrid), including saved carts; restore them December 11.
 - [x] Close ordering on December 12, 2026 (Madrid) for lack of stock; restore the normal schedule December 13.
 - [x] Remove the final WhatsApp confirmation panel: the order still sends its copies and opens WhatsApp, and the cart is emptied immediately so the same order cannot be sent twice.
-- [x] Close ordering on December 23, 2026 (Madrid) for lack of meat; restore the normal schedule December 24.
+- [x] Close ordering on December 23, 2026 (Madrid) for lack of meat; the holiday no-delivery closure follows on December 24.
+- [x] Close online ordering all day on December 24, 25 and 31, 2026 and January 1, 2027 (Madrid) because there is no delivery; restore ordering automatically afterward.

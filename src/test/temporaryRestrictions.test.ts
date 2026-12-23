@@ -1,8 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { getTemporaryClosure, getTemporaryOrderNotice, isProductTemporarilyHidden } from "@/lib/temporaryRestrictions";
 
+describe("Holiday no-delivery closures (Europe/Madrid)", () => {
+  it("closes December 24, 25 and 31, 2026 and January 1, 2027 for their full Madrid days", () => {
+    for (const times of [
+      ["2026-12-23T23:00:00Z", "2026-12-24T12:00:00Z", "2026-12-24T22:59:59Z"],
+      ["2026-12-24T23:00:00Z", "2026-12-25T12:00:00Z", "2026-12-25T22:59:59Z"],
+      ["2026-12-30T23:00:00Z", "2026-12-31T12:00:00Z", "2026-12-31T22:59:59Z"],
+      ["2026-12-31T23:00:00Z", "2027-01-01T12:00:00Z", "2027-01-01T22:59:59Z"],
+    ]) {
+      for (const time of times) {
+        const closure = getTemporaryClosure(new Date(time));
+        expect(closure.closed).toBe(true);
+        expect(closure.title).toBe("HOY NO HAY REPARTO");
+        expect(closure.detail).toBe("Hoy no hay servicio de reparto. No se pueden realizar pedidos online.");
+      }
+    }
+  });
+
+  it("restores ordering on December 26 and January 2, leaving December 30 open", () => {
+    expect(getTemporaryClosure(new Date("2026-12-25T23:00:00Z")).closed).toBe(false);
+    expect(getTemporaryClosure(new Date("2026-12-26T12:00:00Z")).closed).toBe(false);
+    expect(getTemporaryClosure(new Date("2026-12-30T12:00:00Z")).closed).toBe(false);
+    expect(getTemporaryClosure(new Date("2027-01-01T23:00:00Z")).closed).toBe(false);
+    expect(getTemporaryClosure(new Date("2027-01-02T12:00:00Z")).closed).toBe(false);
+  });
+});
+
 describe("December temporary closure (Europe/Madrid)", () => {
-  it("closes December 23 for lack of meat and reopens December 24", () => {
+  it("closes December 23 for lack of meat before the December 24 no-delivery closure", () => {
     expect(getTemporaryClosure(new Date("2026-12-22T22:59:59Z")).closed).toBe(false);
     for (const time of ["2026-12-22T23:00:00Z", "2026-12-23T21:14:00Z", "2026-12-23T22:59:59Z"]) {
       const closure = getTemporaryClosure(new Date(time));
@@ -10,8 +36,8 @@ describe("December temporary closure (Europe/Madrid)", () => {
       expect(closure.title).toBe("HOY ESTAMOS CERRADOS");
       expect(closure.detail).toContain("se nos ha agotado el género");
     }
-    expect(getTemporaryClosure(new Date("2026-12-23T23:00:00Z")).closed).toBe(false);
-    expect(getTemporaryClosure(new Date("2026-12-24T12:30:00Z")).closed).toBe(false);
+    expect(getTemporaryClosure(new Date("2026-12-23T23:00:00Z")).title).toBe("HOY NO HAY REPARTO");
+    expect(getTemporaryClosure(new Date("2026-12-24T12:30:00Z")).title).toBe("HOY NO HAY REPARTO");
   });
 
   it("closes December 12 for lack of stock and restores the normal schedule December 13", () => {

@@ -25,6 +25,13 @@ const EXTRA_CLOSED_DATES = new Set([
   "2026-12-23",
 ]);
 
+const NO_DELIVERY_DATES = new Set([
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-31",
+  "2027-01-01",
+]);
+
 export type TemporaryClosure = { closed: boolean; title: string; detail: string };
 
 export const getTemporaryClosure = (date = new Date()): TemporaryClosure => {
@@ -34,6 +41,13 @@ export const getTemporaryClosure = (date = new Date()): TemporaryClosure => {
       closed: true,
       title: "VOLVEMOS EL 25 DE AGOSTO",
       detail: "Estamos cerrados por vacaciones. No se pueden realizar pedidos hasta el 25 de agosto de 2026.",
+    };
+  }
+  if (NO_DELIVERY_DATES.has(day)) {
+    return {
+      closed: true,
+      title: "HOY NO HAY REPARTO",
+      detail: "Hoy no hay servicio de reparto. No se pueden realizar pedidos online.",
     };
   }
   if (EXTRA_CLOSED_DATES.has(day)) {
