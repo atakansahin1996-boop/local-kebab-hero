@@ -22,6 +22,7 @@ const EXTRA_CLOSED_DATES = new Set([
   "2026-11-24",
   "2026-11-25",
   "2026-12-12",
+  "2026-12-23",
 ]);
 
 export type TemporaryClosure = { closed: boolean; title: string; detail: string };

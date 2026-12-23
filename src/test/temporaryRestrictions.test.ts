@@ -2,6 +2,18 @@ import { describe, expect, it } from "vitest";
 import { getTemporaryClosure, getTemporaryOrderNotice, isProductTemporarilyHidden } from "@/lib/temporaryRestrictions";
 
 describe("December temporary closure (Europe/Madrid)", () => {
+  it("closes December 23 for lack of meat and reopens December 24", () => {
+    expect(getTemporaryClosure(new Date("2026-12-22T22:59:59Z")).closed).toBe(false);
+    for (const time of ["2026-12-22T23:00:00Z", "2026-12-23T21:14:00Z", "2026-12-23T22:59:59Z"]) {
+      const closure = getTemporaryClosure(new Date(time));
+      expect(closure.closed).toBe(true);
+      expect(closure.title).toBe("HOY ESTAMOS CERRADOS");
+      expect(closure.detail).toContain("se nos ha agotado el género");
+    }
+    expect(getTemporaryClosure(new Date("2026-12-23T23:00:00Z")).closed).toBe(false);
+    expect(getTemporaryClosure(new Date("2026-12-24T12:30:00Z")).closed).toBe(false);
+  });
+
   it("closes December 12 for lack of stock and restores the normal schedule December 13", () => {
     expect(getTemporaryClosure(new Date("2026-12-11T22:59:59Z")).closed).toBe(false);
     for (const time of ["2026-12-11T23:00:00Z", "2026-12-12T21:28:00Z", "2026-12-12T22:59:59Z"]) {
