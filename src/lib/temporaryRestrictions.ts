@@ -1,6 +1,17 @@
 export const getMadridDateString = (date = new Date()) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(date);
 
+const getMadridMinutes = (date: Date) => {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Madrid",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "0";
+  return Number(get("hour")) * 60 + Number(get("minute"));
+};
+
 export const getTemporaryOrderNotice = (date = new Date()): string | null =>
   getMadridDateString(date) === "2026-12-05"
     ? "Puede haber demoras debido a la niebla que hay, disculpen las molestias y gracias por la comprensión."
@@ -48,6 +59,13 @@ export const getTemporaryClosure = (date = new Date()): TemporaryClosure => {
       closed: true,
       title: "HOY NO HAY REPARTO",
       detail: "Hoy no hay servicio de reparto. No se pueden realizar pedidos online.",
+    };
+  }
+  if (day === "2026-12-26" && getMadridMinutes(date) < 19 * 60 + 30) {
+    return {
+      closed: true,
+      title: "PEDIDOS A PARTIR DE LAS 19:30",
+      detail: "Hoy no habrá pedidos de mediodía. Volvemos a aceptar pedidos hoy a las 19:30.",
     };
   }
   if (EXTRA_CLOSED_DATES.has(day)) {

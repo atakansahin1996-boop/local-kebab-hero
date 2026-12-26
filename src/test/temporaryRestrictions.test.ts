@@ -18,12 +18,25 @@ describe("Holiday no-delivery closures (Europe/Madrid)", () => {
     }
   });
 
-  it("restores ordering on December 26 and January 2, leaving December 30 open", () => {
-    expect(getTemporaryClosure(new Date("2026-12-25T23:00:00Z")).closed).toBe(false);
-    expect(getTemporaryClosure(new Date("2026-12-26T12:00:00Z")).closed).toBe(false);
+  it("restores ordering on December 26 evening and January 2, leaving December 30 open", () => {
+    expect(getTemporaryClosure(new Date("2026-12-26T18:30:00Z")).closed).toBe(false);
     expect(getTemporaryClosure(new Date("2026-12-30T12:00:00Z")).closed).toBe(false);
     expect(getTemporaryClosure(new Date("2027-01-01T23:00:00Z")).closed).toBe(false);
     expect(getTemporaryClosure(new Date("2027-01-02T12:00:00Z")).closed).toBe(false);
+  });
+});
+
+describe("December 26 lunch closure (Europe/Madrid)", () => {
+  it("blocks ordering until 19:30, then restores the normal dinner schedule", () => {
+    for (const time of ["2026-12-25T23:00:00Z", "2026-12-26T12:00:00Z", "2026-12-26T18:29:59Z"]) {
+      const closure = getTemporaryClosure(new Date(time));
+      expect(closure.closed).toBe(true);
+      expect(closure.title).toBe("PEDIDOS A PARTIR DE LAS 19:30");
+      expect(closure.detail).toBe("Hoy no habrá pedidos de mediodía. Volvemos a aceptar pedidos hoy a las 19:30.");
+    }
+    expect(getTemporaryClosure(new Date("2026-12-26T18:30:00Z")).closed).toBe(false);
+    expect(getTemporaryClosure(new Date("2026-12-26T22:00:00Z")).closed).toBe(false);
+    expect(getTemporaryClosure(new Date("2026-12-27T12:00:00Z")).closed).toBe(false);
   });
 });
 

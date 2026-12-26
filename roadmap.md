@@ -22,3 +22,4 @@
 - [x] Remove the final WhatsApp confirmation panel: the order still sends its copies and opens WhatsApp, and the cart is emptied immediately so the same order cannot be sent twice.
 - [x] Close ordering on December 23, 2026 (Madrid) for lack of meat; the holiday no-delivery closure follows on December 24.
 - [x] Close online ordering all day on December 24, 25 and 31, 2026 and January 1, 2027 (Madrid) because there is no delivery; restore ordering automatically afterward.
+- [x] Close online ordering on December 26, 2026 (Madrid) until 19:30 because there is no lunch delivery; restore the normal dinner schedule automatically.
